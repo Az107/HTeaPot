@@ -212,9 +212,12 @@ mod tests {
         assert!(r.is_ok());
     }
 
-    #[test]
+   #[test]
     fn test_http_request_time_out() {
-        let r = HttpRequest::new(HttpMethod::GET, "/").brew("example.org:8080");
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap().to_string();
+
+        let r = HttpRequest::new(HttpMethod::GET, "/").brew(&addr);
         assert!(r.is_err());
     }
 }
