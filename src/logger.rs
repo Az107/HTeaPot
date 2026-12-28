@@ -171,8 +171,9 @@ impl Logger {
                         } else {
                             (max_size / 10).max(100)
                         };
-                        let _ = writer.write_all(buff.as_bytes());
-                        let _ = writer.flush();
+                        if let Err(err) = writer.write_all(buff.as_bytes()).and_then(|_| writer.flush()) {
+                            eprintln!("Logger write error: {}", err);
+                        }
                         buff.clear();
                     }
                     last_flush = Instant::now();

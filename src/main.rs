@@ -155,7 +155,7 @@ fn main() {
     //Configure graceful shutdown from ctrl+c
     shutdown::setup_graceful_shutdown(&mut server, logger.clone());
 
-    log_info!(logger, "Server started at http:/{}:{}", config.host, config.port); // Log that the server has started
+    log_info!(logger, "Server started at http://{}:{}", config.host, config.port); // Log that the server has started
 
     // Log whether the cache is enabled based on the config setting
     if config.cache {
